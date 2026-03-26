@@ -67,4 +67,25 @@ document.addEventListener('DOMContentLoaded', () => {
             parallaxBg.style.backgroundPositionY = (scrolled * 0.3) + 'px';
         }
     });
+
+    // WhatsApp Form Submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const pestType = document.getElementById('pestType').value;
+            const message = document.getElementById('message').value;
+
+            const whatsappNumber = '573128214150';
+            const formattedMessage = `Hola Fumigaciones JC, mi nombre es *${name}*, mi teléfono es *${phone}*. \n\nEstoy interesado en el servicio para: *${pestType}*.\n\n*Mensaje:* ${message}`;
+
+            const encodedMessage = encodeURIComponent(formattedMessage);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        });
+    }
 });
